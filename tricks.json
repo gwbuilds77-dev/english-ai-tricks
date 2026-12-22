@@ -3,9 +3,20 @@
     "id": "TRK-001",
     "slug": "interest-hijack-graded-reading-grammar",
     "title": "把無聊課文丟掉：30 秒生出「學生真愛主題」的文法閱讀題",
-    "subjects": ["english", "cross_subject_ready"],
-    "scenes": ["備課省時", "文法直覺", "出題測驗"],
-    "badges": ["純免費可用", "3 分鐘上手", "可跨科套用"],
+    "subjects": [
+      "english",
+      "cross_subject_ready"
+    ],
+    "scenes": [
+      "備課省時",
+      "文法直覺",
+      "出題測驗"
+    ],
+    "badges": [
+      "純免費可用",
+      "3 分鐘上手",
+      "可跨科套用"
+    ],
     "level": "國中～高一（CEFR A2）",
     "time_saved_minutes": 20,
     "source_pattern": "ESL/TEFL 差異化分級改寫（Leveled Text）＋ 概念確認問句（CCQ）",
@@ -22,6 +33,129 @@
     "curator_note": "把被動語態丟進貓咪拆家或手遊被陰的荒謬劇情裡，學生不用死背公式就會笑著抓出「誰在做事」。",
     "cross_subject_tip": "數學／理化也適用：把「目標文法＋字彙限制」換成「指定觀念應用題＋學生愛的主題＋改附 2 句拆解問句而非直接給公式」。",
     "ai_tailwind_note": "模型越強，字彙分級控制越精準、笑點越自然，改寫成本趨近於零。",
+    "feedback": {
+      "helpful_count": 0,
+      "fail_count": 0
+    },
+    "updated_at": "2026-12-22"
+  },
+  {
+    "id": "TRK-002",
+    "slug": "speaking-partner-set-the-rules-first",
+    "title": "口說夥伴先立規矩：AI 少講話，學生才有得練",
+    "subjects": [
+      "english",
+      "cross_subject_ready"
+    ],
+    "scenes": [
+      "口說自學",
+      "課後作業",
+      "家教陪練"
+    ],
+    "badges": [
+      "純免費可用",
+      "3 分鐘上手",
+      "可跨科套用"
+    ],
+    "level": "國中～高中（CEFR A2～B1）",
+    "time_saved_minutes": 15,
+    "source_pattern": "ESL 口說練習 prompt 結構（角色＋程度＋回覆規則＋糾錯方式）。來源：https://englinks.net/blog/english-speaking-practice-with-chatgpt",
+    "pain_point_hook": "直接跟 AI 說「陪我練英文」，通常變成 AI 發表長篇演講，學生負責點頭。",
+    "dumb_vs_smart": {
+      "dumb": "陪我練英文口說，順便糾正我的錯誤。",
+      "smart": "先訂四件事：角色、程度、回覆規則、糾錯方式。回覆壓在 2 句內、一次只問一題、每次最多糾 2 個錯。"
+    },
+    "prompt_template": "你是我的英文口說夥伴，我的程度是 {{A2/B1}}。\n規則：\n- 每次回覆不超過 2 句。\n- 一次只問我一題，並等我回答。\n- 用日常簡單單字。\n- 我每講完一次，最多糾正 2 個錯誤，給正確句和一句簡短說明。\n先問我今天做了什麼。\n\n（語音模式版：把糾錯留到最後，講完再請它列出我最重要的 5 個錯誤，不要中途打斷。）",
+    "pitfalls": [
+      "不設回覆長度，口說練習會默默變成閱讀練習。",
+      "糾錯全開會被 15 個修正淹沒，學生一個都記不住；抓 2～3 個就好。",
+      "AI 的文法說明偶爾會錯，考試重點要再查文法書確認。"
+    ],
+    "curator_note": "AI 不是話多才像老師，閉嘴等你講完，才是它最有用的時候。",
+    "cross_subject_tip": "國文口說／面試練習也適用：先訂回覆長度與糾錯上限，再開始角色扮演。",
+    "ai_tailwind_note": "模型越強，越能守住「短回覆、只問一題」的規矩，語音互動也越自然。",
+    "feedback": {
+      "helpful_count": 0,
+      "fail_count": 0
+    },
+    "updated_at": "2026-12-22"
+  },
+  {
+    "id": "TRK-003",
+    "slug": "mark-with-codes-not-rewrites",
+    "title": "批改只標代碼不代寫：抓前兩個錯誤模式就好",
+    "subjects": [
+      "english",
+      "cross_subject_ready"
+    ],
+    "scenes": [
+      "作文批改",
+      "備課省時",
+      "家教作業"
+    ],
+    "badges": [
+      "純免費可用",
+      "3 分鐘上手",
+      "可跨科套用"
+    ],
+    "level": "國中～高中（CEFR B1）",
+    "time_saved_minutes": 20,
+    "source_pattern": "ESL 寫作批改分工（AI 標錯誤代碼＋統計模式，老師寫真人評語）。來源：https://www.barefootteflteacher.com/p/how-to-mark-writing-with-ai",
+    "pain_point_hook": "AI 一改就是 40 個修正加一篇範文，學生看一眼，整張塞進書包，從此不見天日。",
+    "dumb_vs_smart": {
+      "dumb": "幫我批改這篇學生作文，全部改好。",
+      "smart": "讓 AI 只做苦工：標錯誤代碼、統計最常出現的兩個模式；老師只寫一句只有真人寫得出的評語，訂正留給學生。"
+    },
+    "prompt_template": "你協助英文老師批改 {{B1}} 學生作文，題目是 {{題目}}。\n只用這些代碼標錯：T 時態、WW 用字、WO 語序、Sp 拼字、Gr 其他文法、? 意思不清，代碼放在錯誤後面的中括號裡。\n不要改正、不要重寫；符合該程度的寫法不要標。\n接著告訴我最常出現的 2 種錯誤模式，各舉一個原文例子和一句該程度的範例句。\n作文：{{貼上，先移除姓名}}",
+    "pitfalls": [
+      "不要貼學生姓名、學校等個資進公開工具。",
+      "AI 會誤標可接受的寫法，老師要當最後裁判。",
+      "不要讓 AI 打分數，它沒看過你的評分標準。"
+    ],
+    "curator_note": "40 個修正看起來很認真，學生只會認真地把它塞進書包。少改一點，反而學得到。",
+    "cross_subject_tip": "數學批改也適用：只標錯誤類型代碼（計算、觀念、單位），讓學生自己訂正，老師只抓最常出現的模式。",
+    "ai_tailwind_note": "模型越強，標錯越準、模式統計越可靠，老師省下的時間可以拿去寫那句真人評語。",
+    "feedback": {
+      "helpful_count": 0,
+      "fail_count": 0
+    },
+    "updated_at": "2026-12-22"
+  },
+  {
+    "id": "TRK-004",
+    "slug": "pretty-worksheet-wrong-answer-key",
+    "title": "翻車現場：學習單很漂亮，答案鍵自己打自己",
+    "subjects": [
+      "english",
+      "cross_subject_ready"
+    ],
+    "scenes": [
+      "備課避雷",
+      "出題測驗",
+      "教材檢查"
+    ],
+    "badges": [
+      "純免費可用",
+      "避雷必看",
+      "可跨科套用"
+    ],
+    "level": "國中～高中（不限程度）",
+    "time_saved_minutes": 10,
+    "source_pattern": "ESL 教材常見 AI 錯誤清單（文法幻覺、例句不自然、程度漂移、IPA 標錯）。來源：https://tahricteaches.com/ai-mistakes-esl-materials/",
+    "pain_point_hook": "半夜叫 AI 生學習單，排版美得像出版社，結果學生舉手：老師，答案鍵跟題目對不起來。",
+    "dumb_vs_smart": {
+      "dumb": "AI 生的學習單排版很漂亮，直接印出來發。",
+      "smart": "把 AI 當快手實習老師：產出先驗收，答案鍵自己做一遍、例句唸出聲、單字音標對照字典，再發下去。"
+    },
+    "prompt_template": "（避雷檢查清單，發下去前做三件事）\n1. 答案鍵自己做一遍，不要相信 AI 附的答案。\n2. 例句唸出聲，不像真人會講的話就改，並在 prompt 指定場景（例：台灣國中生、校園日常、朋友聊天）。\n3. 單字與音標對照可信字典；涉及單字或發音一律用「切音節拼字＋美式 IPA 音標＋簡單中文」，例如 pro/tect /prəˈtekt/ 保護，嚴禁 KK 音標。",
+    "pitfalls": [
+      "最危險的是「講得很肯定但錯」：不存在的文法規則，學生會認真背進去。",
+      "程度標 A2、實際 B2 是常態，超綱單字會偷偷混進來。",
+      "AI 給的出處、數字、日期都要另外查證，不能照抄。"
+    ],
+    "curator_note": "排版漂亮不代表答案正確，出版社等級的版面，配上自己打自己的答案鍵，一樣是翻車。",
+    "cross_subject_tip": "各科通用：AI 出的題目與解答都要自己驗算一遍，答案鍵是翻車熱區。",
+    "ai_tailwind_note": "模型越強，錯誤越少但也越難一眼看出，驗收習慣反而更不能省。",
     "feedback": {
       "helpful_count": 0,
       "fail_count": 0
