@@ -3,16 +3,8 @@ name: Tricks QC Check
 on:
   pull_request:
     branches: [main]
-    paths:
-      - "tricks.json"
-      - "scripts/validate_tricks.py"
-      - ".github/workflows/qc-check.yml"
   push:
     branches: [main]
-    paths:
-      - "tricks.json"
-      - "scripts/validate_tricks.py"
-      - ".github/workflows/qc-check.yml"
   workflow_dispatch:
 
 permissions:
