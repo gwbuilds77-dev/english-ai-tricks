@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>英語老師的聰明 AI 招數庫</title>
+  <style>
+    :root {
+      --bg: #f6f3ed;
+      --surface: #fffdf9;
+      --surface-2: #efeae0;
+      --text: #1f1e1c;
+      --muted: #646057;
+      --border: #ddd6c9;
+      --accent: #2f5d50;
+      --accent-soft: #e6efec;
+      --warn: #9c4a32;
+      --warn-soft: #f7eae6;
+      --radius: 14px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #151716;
+      --surface: #1e2120;
+      --surface-2: #282c2a;
+      --text: #eceae4;
+      --muted: #a19d94;
+      --border: #333835;
+      --accent: #73b49f;
+      --accent-soft: #1f332d;
+      --warn: #e08d75;
+      --warn-soft: #36241f;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(24px, 4vw, 32px);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 60ch;
+    }
+
+    .icon-btn {
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .icon-btn:hover { border-color: var(--accent); }
+
+    .controls {
+      margin: 22px 0 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    input[type="search"], .var-input {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    input[type="search"]:focus, .var-input:focus {
+      border-color: var(--accent);
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 13px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .cards {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .card-head {
+      padding: 20px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-head:hover { background: color-mix(in srgb, var(--surface-2) 45%, transparent); }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .card-id {
+      font-family: var(--mono);
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 19px;
+      line-height: 1.38;
+    }
+
+    .pain {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 12px;
+      padding: 2px 9px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .tag.accent {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .toggle-hint {
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .card-body {
+      border-top: 1px solid var(--border);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .compare {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .box {
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .box.dumb { background: var(--warn-soft); border-color: color-mix(in srgb, var(--warn) 30%, transparent); }
+    .box.smart { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 30%, transparent); }
+
+    .box-label {
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .box.dumb .box-label { color: var(--warn); }
+    .box.smart .box-label { color: var(--accent); }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0 0 8px;
+    }
+
+    .vars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .var-field label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .prompt-wrap {
+      position: relative;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .prompt-wrap pre {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: var(--mono);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .prompt-actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 10px;
+    }
+
+    .btn-primary {
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-primary:hover { opacity: 0.9; }
+
+    .notes-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 14px;
+    }
+
+    .callout {
+      border-left: 3px solid var(--accent);
+      background: var(--surface-2);
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+      font-size: 14px;
+    }
+
+    .card-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .vote-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .vote-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-size: 12px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .vote-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="eyebrow">CURATED FOR ENGLISH TUTORS</div>
+        <h1>英語老師的聰明 AI 招數庫</h1>
+        <p class="subtitle">只收錄真的能省下備課時間、不無聊、免費版 AI 就能跑的玩法。不放新聞搬運，只留過濾過的招數與避雷提醒。</p>
+      </div>
+      <button class="icon-btn" id="themeBtn" type="button">深色模式</button>
+    </header>
+
+    <section class="controls">
+      <div class="search-row">
+        <input id="searchInput" type="search" placeholder="搜尋痛點、文法、備課、單字…" />
+      </div>
+      <div class="pills" id="scenePills"></div>
+    </section>
+
+    <div class="meta-bar">
+      <span id="countText">載入招數中…</span>
+      <span id="savedText"></span>
+    </div>
+
+    <main class="cards" id="cardsList"></main>
+
+    <footer>
+      <span>資料來源：自動讀取同目錄的 <code>tricks.json</code></span>
+      <span>統一採用切音節拼字與美式 IPA 音標</span>
+    </footer>
+  </div>
+
+  <script>
+    const state = {
+      tricks: [],
+      scene: "全部",
+      query: "",
+      openIds: new Set(),
+      vars: {},
+      votes: JSON.parse(localStorage.getItem("trick_votes") || "{}"),
+      bookmarks: new Set(JSON.parse(localStorage.getItem("trick_bookmarks") || "[]"))
+    };
+
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[c]));
+
+    function extractVars(tpl) {
+      const list = [];
+      const re = /\{\{([^}]+)\}\}/g;
+      let m;
+      while ((m = re.exec(tpl || "")) !== null) {
+        const key = m[1].trim();
+        if (key && !list.includes(key)) list.push(key);
+      }
+      return list;
+    }
+
+    function buildPrompt(id, tpl) {
+      const vals = state.vars[id] || {};
+      return String(tpl || "").replace(/\{\{([^}]+)\}\}/g, (_, k) => {
+        const key = k.trim();
+        const v = (vals[key] || "").trim();
+        return v ? v : `{{${key}}}`;
+      });
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem("trick_theme", theme);
+      document.getElementById("themeBtn").textContent = theme === "dark" ? "淺色模式" : "深色模式";
+    }
+
+    function renderPills() {
+      const scenes = new Set(["全部"]);
+      state.tricks.forEach((t) => (t.scenes || []).forEach((s) => scenes.add(s)));
+      const box = document.getElementById("scenePills");
+      box.innerHTML = Array.from(scenes).map((s) =>
+        `<button type="button" class="pill ${state.scene === s ? "active" : ""}" data-scene="${esc(s)}">${esc(s)}</button>`
+      ).join("");
+    }
+
+    function getFiltered() {
+      const q = state.query.trim().toLowerCase();
+      return state.tricks.filter((t) => {
+        if (state.scene !== "全部" && !(t.scenes || []).includes(state.scene)) return false;
+        if (!q) return true;
+        const hay = [
+          t.id, t.title, t.pain_point_hook, t.level, t.curator_note,
+          t.cross_subject_tip, ...(t.scenes || []), ...(t.badges || [])
+        ].join(" ").toLowerCase();
+        return hay.includes(q);
+      });
+    }
+
+    function renderCards() {
+      const filtered = getFiltered();
+      document.getElementById("countText").textContent = `顯示 ${filtered.length} / ${state.tricks.length} 則招數`;
+      document.getElementById("savedText").textContent = state.bookmarks.size ? `已收藏 ${state.bookmarks.size} 則` : "";
+
+      const list = document.getElementById("cardsList");
+      if (!filtered.length) {
+        list.innerHTML = `<div class="empty">找不到符合條件的招數，換個關鍵字或點「全部」看看。</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map((t) => {
+        const isOpen = state.openIds.has(t.id);
+        const vars = extractVars(t.prompt_template);
+        const vote = state.votes[t.id] || "";
+        const saved = state.bookmarks.has(t.id);
+        const helpfulBase = Number(t.feedback?.helpful_count || 0) + (vote === "up" ? 1 : 0);
+        const failBase = Number(t.feedback?.fail_count || 0) + (vote === "down" ? 1 : 0);
+
+        const bodyHtml = !isOpen ? "" : `
+          <div class="card-body">
+            ${t.dumb_vs_smart ? `
+              <div class="compare">
+                <div class="box dumb">
+                  <div class="box-label">一般蠢問法</div>
+                  <div>${esc(t.dumb_vs_smart.dumb)}</div>
+                </div>
+                <div class="box smart">
+                  <div class="box-label">聰明改寫法</div>
+                  <div>${esc(t.dumb_vs_smart.smart)}</div>
+                </div>
+              </div>
+            ` : ""}
+
+            <div>
+              <div class="section-title">直接複製的 Prompt</div>
+              ${vars.length ? `
+                <div class="vars-grid">
+                  ${vars.map((v) => `
+                    <div class="var-field">
+                      <label>${esc(v)}</label>
+                      <input class="var-input" type="text" placeholder="輸入後會即時套進下方指令…" data-var-id="${esc(t.id)}" data-var-key="${esc(v)}" value="${esc((state.vars[t.id] || {})[v] || "")}" />
+                    </div>
+                  `).join("")}
+                </div>
+              ` : ""}
+              <div class="prompt-wrap">
+                <pre id="pre-${esc(t.id)}">${esc(buildPrompt(t.id, t.prompt_template))}</pre>
+                <div class="prompt-actions">
+                  <button type="button" class="btn-primary" data-copy="${esc(t.id)}">複製 Prompt</button>
+                </div>
+              </div>
+            </div>
+
+            ${(t.pitfalls || []).length ? `
+              <div>
+                <div class="section-title">避雷提醒（實測容易翻車的地方）</div>
+                <ul class="notes-list">
+                  ${t.pitfalls.map((p) => `<li>${esc(p)}</li>`).join("")}
+                </ul>
+              </div>
+            ` : ""}
+
+            ${t.curator_note ? `<div class="callout"><strong>站長短評：</strong>${esc(t.curator_note)}</div>` : ""}
+
+            ${t.cross_subject_tip ? `
+              <div>
+                <div class="section-title">跨科遷移一句話</div>
+                <div style="font-size:14px;">${esc(t.cross_subject_tip)}</div>
+              </div>
+            ` : ""}
+
+            <div class="card-foot">
+              <div class="vote-group">
+                <button type="button" class="vote-btn ${vote === "up" ? "active" : ""}" data-vote="up" data-id="${esc(t.id)}">這招救到我 (${helpfulBase})</button>
+                <button type="button" class="vote-btn ${vote === "down" ? "active" : ""}" data-vote="down" data-id="${esc(t.id)}">AI 翻車了 (${failBase})</button>
+                <button type="button" class="vote-btn ${saved ? "active" : ""}" data-bookmark="${esc(t.id)}">${saved ? "已收藏" : "收藏"}</button>
+              </div>
+              <span>${t.updated_at ? `更新：${esc(t.updated_at)}` : ""}</span>
+            </div>
+          </div>
+        `;
+
+        return `
+          <article class="card">
+            <div class="card-head" data-toggle="${esc(t.id)}">
+              <div class="card-top">
+                <span><span class="card-id">${esc(t.id)}</span> · ${esc(t.level || "通用")}</span>
+                <span>${t.time_saved_minutes ? `預估省 ${esc(t.time_saved_minutes)} 分鐘` : ""}</span>
+              </div>
+              <h2 class="card-title">${esc(t.title)}</h2>
+              <p class="pain">${esc(t.pain_point_hook)}</p>
+              <div class="tags">
+                ${(t.scenes || []).map((s) => `<span class="tag accent">${esc(s)}</span>`).join("")}
+                ${(t.badges || []).map((b) => `<span class="tag">${esc(b)}</span>`).join("")}
+              </div>
+              <div class="toggle-hint">${isOpen ? "收起招數細節 ▲" : "展開 Prompt 與避雷提醒 ▼"}</div>
+            </div>
+            ${bodyHtml}
+          </article>
+        `;
+      }).join("");
+    }
+
+    async function copyText(text, btn) {
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      const old = btn.textContent;
+      btn.textContent = "已複製";
+      setTimeout(() => { btn.textContent = old; }, 1400);
+    }
+
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme") || "light";
+      applyTheme(cur === "dark" ? "light" : "dark");
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      state.query = e.target.value;
+      renderCards();
+    });
+
+    document.getElementById("scenePills").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-scene]");
+      if (!btn) return;
+      state.scene = btn.dataset.scene;
+      renderPills();
+      renderCards();
+    });
+
+    document.getElementById("cardsList").addEventListener("input", (e) => {
+      const inp = e.target.closest("[data-var-id]");
+      if (!inp) return;
+      const id = inp.dataset.varId;
+      const key = inp.dataset.varKey;
+      if (!state.vars[id]) state.vars[id] = {};
+      state.vars[id][key] = inp.value;
+      const trick = state.tricks.find((x) => x.id === id);
+      const pre = document.getElementById("pre-" + id);
+      if (trick && pre) pre.textContent = buildPrompt(id, trick.prompt_template);
+    });
+
+    document.getElementById("cardsList").addEventListener("click", (e) => {
+      const toggle = e.target.closest("[data-toggle]");
+      if (toggle) {
+        const id = toggle.dataset.toggle;
+        if (state.openIds.has(id)) state.openIds.delete(id);
+        else state.openIds.add(id);
+        renderCards();
+        return;
+      }
+
+      const copyBtn = e.target.closest("[data-copy]");
+      if (copyBtn) {
+        const id = copyBtn.dataset.copy;
+        const trick = state.tricks.find((x) => x.id === id);
+        if (trick) copyText(buildPrompt(id, trick.prompt_template), copyBtn);
+        return;
+      }
+
+      const voteBtn = e.target.closest("[data-vote]");
+      if (voteBtn) {
+        const id = voteBtn.dataset.id;
+        const type = voteBtn.dataset.vote;
+        if (state.votes[id] === type) delete state.votes[id];
+        else state.votes[id] = type;
+        localStorage.setItem("trick_votes", JSON.stringify(state.votes));
+        renderCards();
+        return;
+      }
+
+      const bmBtn = e.target.closest("[data-bookmark]");
+      if (bmBtn) {
+        const id = bmBtn.dataset.bookmark;
+        if (state.bookmarks.has(id)) state.bookmarks.delete(id);
+        else state.bookmarks.add(id);
+        localStorage.setItem("trick_bookmarks", JSON.stringify(Array.from(state.bookmarks)));
+        renderCards();
+      }
+    });
+
+    async function init() {
+      applyTheme(localStorage.getItem("trick_theme") || "light");
+      try {
+        const res = await fetch("./tricks.json", { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        state.tricks = Array.isArray(data) ? data : [];
+        if (state.tricks.length === 1) state.openIds.add(state.tricks[0].id);
+        renderPills();
+        renderCards();
+      } catch (err) {
+        document.getElementById("countText").textContent = "讀取失敗";
+        document.getElementById("cardsList").innerHTML = `
+          <div class="empty">
+            暫時讀不到 <code>tricks.json</code>（${esc(err.message)}）。<br />
+            確認 <code>index.html</code> 和 <code>tricks.json</code> 放在同一層資料夾，並透過 GitHub Pages 等網址開啟（直接雙擊本機檔案瀏覽器會擋讀取）。
+          </div>`;
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
