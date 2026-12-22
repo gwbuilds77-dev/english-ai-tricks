@@ -20,6 +20,7 @@
     "level": "國中～高一（CEFR A2）",
     "time_saved_minutes": 20,
     "source_pattern": "ESL/TEFL 差異化分級改寫（Leveled Text）＋ 概念確認問句（CCQ）",
+    "source_url": "",
     "pain_point_hook": "課本永遠都是 Tom 跟 Mary 去公園野餐。學生眼神放空，老師自己重寫又太花時間。",
     "dumb_vs_smart": {
       "dumb": "幫我寫一篇國中程度的英文閱讀測驗，考被動語態。",
@@ -59,7 +60,8 @@
     ],
     "level": "國中～高中（CEFR A2～B1）",
     "time_saved_minutes": 15,
-    "source_pattern": "ESL 口說練習 prompt 結構（角色＋程度＋回覆規則＋糾錯方式）。來源：https://englinks.net/blog/english-speaking-practice-with-chatgpt",
+    "source_pattern": "ESL 口說練習 prompt 結構（角色＋程度＋回覆規則＋糾錯方式）。",
+    "source_url": "https://englinks.net/blog/english-speaking-practice-with-chatgpt",
     "pain_point_hook": "直接跟 AI 說「陪我練英文」，通常變成 AI 發表長篇演講，學生負責點頭。",
     "dumb_vs_smart": {
       "dumb": "陪我練英文口說，順便糾正我的錯誤。",
@@ -100,7 +102,8 @@
     ],
     "level": "國中～高中（CEFR B1）",
     "time_saved_minutes": 20,
-    "source_pattern": "ESL 寫作批改分工（AI 標錯誤代碼＋統計模式，老師寫真人評語）。來源：https://www.barefootteflteacher.com/p/how-to-mark-writing-with-ai",
+    "source_pattern": "ESL 寫作批改分工（AI 標錯誤代碼＋統計模式，老師寫真人評語）。",
+    "source_url": "https://www.barefootteflteacher.com/p/how-to-mark-writing-with-ai",
     "pain_point_hook": "AI 一改就是 40 個修正加一篇範文，學生看一眼，整張塞進書包，從此不見天日。",
     "dumb_vs_smart": {
       "dumb": "幫我批改這篇學生作文，全部改好。",
@@ -141,7 +144,8 @@
     ],
     "level": "國中～高中（不限程度）",
     "time_saved_minutes": 10,
-    "source_pattern": "ESL 教材常見 AI 錯誤清單（文法幻覺、例句不自然、程度漂移、IPA 標錯）。來源：https://tahricteaches.com/ai-mistakes-esl-materials/",
+    "source_pattern": "ESL 教材常見 AI 錯誤清單（文法幻覺、例句不自然、程度漂移、IPA 標錯）。",
+    "source_url": "https://tahricteaches.com/ai-mistakes-esl-materials/",
     "pain_point_hook": "半夜叫 AI 生學習單，排版美得像出版社，結果學生舉手：老師，答案鍵跟題目對不起來。",
     "dumb_vs_smart": {
       "dumb": "AI 生的學習單排版很漂亮，直接印出來發。",

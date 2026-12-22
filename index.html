@@ -350,6 +350,24 @@
       color: var(--muted);
     }
 
+    .source-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      align-items: baseline;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .source-line a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .source-line a:hover { text-decoration: underline; }
+
     .vote-group {
       display: flex;
       gap: 8px;
@@ -509,6 +527,8 @@
         const helpfulBase = Number(t.feedback?.helpful_count || 0) + (vote === "up" ? 1 : 0);
         const failBase = Number(t.feedback?.fail_count || 0) + (vote === "down" ? 1 : 0);
 
+        const sourceUrl = /^https?:\/\//.test(t.source_url || "") ? t.source_url : "";
+
         const bodyHtml = !isOpen ? "" : `
           <div class="card-body">
             ${t.dumb_vs_smart ? `
@@ -559,6 +579,13 @@
               <div>
                 <div class="section-title">跨科遷移一句話</div>
                 <div style="font-size:14px;">${esc(t.cross_subject_tip)}</div>
+              </div>
+            ` : ""}
+
+            ${(t.source_pattern || sourceUrl) ? `
+              <div class="source-line">
+                ${t.source_pattern ? `<span>來源／方法：${esc(t.source_pattern)}</span>` : ""}
+                ${sourceUrl ? `<a href="${esc(sourceUrl)}" target="_blank" rel="noopener noreferrer">原文來源 ↗</a>` : ""}
               </div>
             ` : ""}
 
