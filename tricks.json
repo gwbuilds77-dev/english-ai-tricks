@@ -165,5 +165,252 @@
       "fail_count": 0
     },
     "updated_at": "2026-12-22"
+  },
+  {
+    "id": "TRK-005",
+    "slug": "one-reading-three-levels",
+    "title": "一篇閱讀拆三級：同班不同程度，不用重寫三次",
+    "subjects": [
+      "english",
+      "cross_subject_ready"
+    ],
+    "scenes": [
+      "備課省時",
+      "閱讀教學",
+      "混合程度班"
+    ],
+    "badges": [
+      "純免費可用",
+      "3 分鐘上手",
+      "可跨科套用"
+    ],
+    "level": "國中～高中（CEFR A2～B2）",
+    "time_saved_minutes": 25,
+    "source_pattern": "ESL 差異化分級改寫（同一文本多程度版本＋關鍵字保留）。",
+    "source_url": "https://tahricteaches.com/ai-differentiated-instruction-esl/",
+    "pain_point_hook": "一個班程度差一大截，老師不是備三份教材，就是放生其中一群。",
+    "dumb_vs_smart": {
+      "dumb": "把這篇文章改簡單一點，給程度差的學生看。",
+      "smart": "同一主題、同一組關鍵事實，改寫成 A2／B1／B2 三版；低階版限制句長與時態、關鍵字旁邊加簡單英文解釋，高階版加推論題。換入口，不刪營養。"
+    },
+    "prompt_template": "把下面文章改寫成 CEFR A2、B1、B2 三版，保留相同段落結構與關鍵事實。\nA2 只用現在式與過去式、每句不超過 12 個字；B2 保留原文難度並加 2 題推論題。\n這些關鍵字每版都要出現：{{關鍵字清單}}，低階版在旁邊用簡單英文解釋，不要刪掉。\n文章：{{貼上文章}}",
+    "pitfalls": [
+      "AI 常偷渡超綱單字，A2 寫到第三段就冒出 B2 字，發下去前掃一次單字。",
+      "事實型文章可能被改出假細節，關鍵事實逐項對照原文再用。"
+    ],
+    "curator_note": "分級不是把文章閹割，是同一扇門開三種高度。",
+    "cross_subject_tip": "數學／自然：同一概念做基礎版、標準版、挑戰版，題目順序對齊，方便全班一起檢討。",
+    "ai_tailwind_note": "模型越強，越能同時守住句長、時態與關鍵字保留三個限制，分級版越不用老師重改。",
+    "feedback": {
+      "helpful_count": 0,
+      "fail_count": 0
+    },
+    "updated_at": "2026-12-24"
+  },
+  {
+    "id": "TRK-006",
+    "slug": "yes-no-ccq-check-understanding",
+    "title": "用 Yes/No 小問題驗收：學生是真懂，還是點頭裝懂",
+    "subjects": [
+      "english",
+      "cross_subject_ready"
+    ],
+    "scenes": [
+      "課堂驗收",
+      "文法教學",
+      "家教陪練"
+    ],
+    "badges": [
+      "純免費可用",
+      "3 分鐘上手",
+      "可跨科套用"
+    ],
+    "level": "國中～高中（CEFR A2～B1）",
+    "time_saved_minutes": 10,
+    "source_pattern": "ESL 概念檢查問題 CCQ（Concept Checking Questions，只用簡單字、答案 Yes/No）。",
+    "source_url": "https://teflinstitute.com/it/blog/ai-prompts-for-esl-teachers/",
+    "pain_point_hook": "問「懂了嗎？」永遠得到點頭，然後下一題全錯，點頭的含金量約等於零。",
+    "dumb_vs_smart": {
+      "dumb": "懂了嗎？不懂要問喔。",
+      "smart": "針對目標句出 4 題概念檢查問題（CCQ）：只能用更簡單的字、答案只能是 Yes/No 或一個字、不問文法術語。答錯就知道卡在哪，不用重教整段。"
+    },
+    "prompt_template": "針對這句話出 4 題概念檢查問題：{{目標句，例如 I have lived here for three years.}}\n只能用 CEFR {{程度，例如 A2}} 以下的單字，每題答案只能是 Yes/No 或一個字，並附答案。不要問文法術語。",
+    "pitfalls": [
+      "AI 有時會問到句型形式而不是意思，或用比原句更難的字。",
+      "出題後逐題對照你想驗收的概念，答錯的題目要能指出卡點才算數。"
+    ],
+    "curator_note": "點頭不是證據，Yes/No 答對才是。",
+    "cross_subject_tip": "數學／自然：教完概念後用是非題驗收關鍵條件，比問「懂了嗎」誠實得多。",
+    "ai_tailwind_note": "模型越強，越能用更簡單的字問出精準的概念問題，驗收越不用老師自己想題。",
+    "feedback": {
+      "helpful_count": 0,
+      "fail_count": 0
+    },
+    "updated_at": "2026-12-24"
+  },
+  {
+    "id": "TRK-007",
+    "slug": "listening-two-versions-spot-the-difference",
+    "title": "聽力同場景兩版本：只改三個事實，學生自己抓差異",
+    "subjects": [
+      "english",
+      "cross_subject_ready"
+    ],
+    "scenes": [
+      "聽力練習",
+      "課堂活動",
+      "家教陪練"
+    ],
+    "badges": [
+      "純免費可用",
+      "3 分鐘上手",
+      "可跨科套用"
+    ],
+    "level": "國中～高中（CEFR A2～B1）",
+    "time_saved_minutes": 20,
+    "source_pattern": "ESL 聽力資訊差活動（同場景雙版本對話＋差異核對）。",
+    "source_url": "https://tefl.ai/ai-listening-activities-esl/",
+    "pain_point_hook": "課本音檔跟這週進度對不上，自己錄又要找第二個聲音，聽力課最後常變老師朗讀課。",
+    "dumb_vs_smart": {
+      "dumb": "寫一段英文對話給學生聽，程度大概 B1。",
+      "smart": "同場景做 A／B 兩版，句型單字幾乎一樣，只改時間、價格、顏色三個事實。學生分組聽不同版再配對核對，不能靠猜，聽力順便變口說。"
+    },
+    "prompt_template": "寫一段 {{程度，例如 B1}} 雙人對話：{{場景，例如台灣國中生在文具店買東西}}，約 90 秒、每人每次不超過 2 句，目標句型是 {{目標句型，例如禮貌請求 Could I...?}} 至少出現 4 次，單字限制在國中常用範圍。\n寫完再給 B 版：對話幾乎相同，只改 3 個事實（時間、價格、顏色），其他不要動。\n最後列出兩版差異表給老師，不要附在學生版。",
+    "pitfalls": [
+      "AI 合成語音太乾淨：沒人打斷、沒人聽錯、每句都完整。只能當受控練習，不能取代真實音檔。",
+      "程度標 B1 也常偷渡超綱字，發下去前掃一次前 30 秒生字量。",
+      "錄學生聲音上傳工具前，要先取得同意。"
+    ],
+    "curator_note": "聽力最怕學生用猜的。只改三個事實，猜的立刻現形。",
+    "cross_subject_tip": "自然／社會：同一張圖表改三個數字，兩組各自讀完再核對，練的是抓細節不是背答案。",
+    "ai_tailwind_note": "語音合成越自然、雙人對話越像真人，這招的受控聽力就越接近真實情境。",
+    "feedback": {
+      "helpful_count": 0,
+      "fail_count": 0
+    },
+    "updated_at": "2026-12-24"
+  },
+  {
+    "id": "TRK-008",
+    "slug": "distractors-that-diagnose-misconceptions",
+    "title": "選擇題錯選項不是陪跑：每個都要對應一種真實誤解",
+    "subjects": [
+      "english",
+      "cross_subject_ready"
+    ],
+    "scenes": [
+      "出題測驗",
+      "段考複習",
+      "備課省時"
+    ],
+    "badges": [
+      "純免費可用",
+      "3 分鐘上手",
+      "可跨科套用"
+    ],
+    "level": "國中～高中（CEFR B1）",
+    "time_saved_minutes": 20,
+    "source_pattern": "ESL 選擇題設計（一題一目標＋錯選項對應學習者真實錯誤）。",
+    "source_url": "https://promptedenglish.com/online-multiple-choice-questions-esl/",
+    "pain_point_hook": "AI 出題超快，但錯選項常爛到學生用刪去法就全對，老師還以為大家都懂了。",
+    "dumb_vs_smart": {
+      "dumb": "出 8 題英文選擇題，考過去式跟現在完成式。",
+      "smart": "一題只測一件事，3 個錯選項全部來自台灣學生真實錯誤，每個都要在答案區說明代表什麼誤解。學生選哪個，老師就知道他誤會了什麼。"
+    },
+    "prompt_template": "你是英文測驗設計者。程度 {{程度，例如 B1}}，只測一個目標：{{測驗目標，例如分清楚過去式與現在完成式}}。\n出 8 題選擇題，題幹單字不超綱、不要測到其他文法。\n每題 3 個錯選項都要是台灣學生真的會犯的錯，並在答案區用一句話說明每個錯選項代表什麼誤解。\n正確選項長度不要明顯比錯選項長，答案另外列，不要跟題目混在一起。",
+    "pitfalls": [
+      "AI 偶爾會把其實也講得通的選項塞進錯選項，變成一題兩解。",
+      "上考卷前自己做一遍，問自己：另一位老師會不會選別的？會，就改題。"
+    ],
+    "curator_note": "錯選項寫得好，批改不用猜，選項自己會招供。",
+    "cross_subject_tip": "數學：錯選項對應常見計算或觀念錯誤，批改時看選項分布就知道全班卡在哪一步。",
+    "ai_tailwind_note": "模型越懂學習者錯誤模式，錯選項越像學生真的會選的那個，診斷價值越高。",
+    "feedback": {
+      "helpful_count": 0,
+      "fail_count": 0
+    },
+    "updated_at": "2026-12-24"
+  },
+  {
+    "id": "TRK-009",
+    "slug": "why-taiwanese-learners-make-this-mistake",
+    "title": "錯句先問為什麼台灣人會這樣錯：中文講原因、英文練句子",
+    "subjects": [
+      "english",
+      "cross_subject_ready"
+    ],
+    "scenes": [
+      "自學訂正",
+      "課後作業",
+      "文法直覺"
+    ],
+    "badges": [
+      "純免費可用",
+      "3 分鐘上手",
+      "可跨科套用"
+    ],
+    "level": "國中～高中（CEFR A2～B1）",
+    "time_saved_minutes": 15,
+    "source_pattern": "母語解釋文法錯誤（中文講錯因＋中英結構對照＋針對性練習）。",
+    "source_url": "https://www.bestailanguagelearning.com/blog/ai-explain-grammar-mistakes-native-language/",
+    "pain_point_hook": "訂正抄了十次，下週同一句照錯。因為學生只知道正確答案，不知道自己為什麼會寫錯。",
+    "dumb_vs_smart": {
+      "dumb": "幫我改這幾句英文，順便解釋文法。",
+      "smart": "原因用中文講、例句和練習留在英文，再多問一句「為什麼母語是中文的人常犯這個錯」，把中文語序直接對照出來。錯因現形，下次才攔得住。"
+    },
+    "prompt_template": "我是台灣學生，英文程度 {{程度，例如 B1}}。下面是我寫錯的句子：{{貼上 2～3 句錯句，先移除姓名}}\n每句請給：1. 正確句；2. 用繁體中文三句內說明錯在哪；3. 為什麼母語是中文的人容易這樣錯，對照中英文結構各舉一例；4. 兩個新的英文例句。已經正確的部分不要重寫。\n最後出 5 題只針對這些錯誤的練習（填空 2、句型變換 2、中翻英 1），等我回答完再給答案。",
+    "pitfalls": [
+      "AI 的文法解釋偶爾會簡化過頭甚至編規則；看起來怪的規則要它給文法點名稱，回去查文法書或問老師。",
+      "一次塞十句錯句等於沒訂正，兩三句封頂。"
+    ],
+    "curator_note": "訂正抄十次不如搞懂一次：你是被中文語序帶著走的。",
+    "cross_subject_tip": "數學／自然：錯題先分清楚是觀念錯還是計算錯，再出同型題，訂正才不會抄完就忘。",
+    "ai_tailwind_note": "模型越懂中文母語者的干擾模式，錯因對照就越精準，不再是罐頭文法講義。",
+    "feedback": {
+      "helpful_count": 0,
+      "fail_count": 0
+    },
+    "updated_at": "2026-12-24"
+  },
+  {
+    "id": "TRK-010",
+    "slug": "ai-detector-false-positives",
+    "title": "翻車現場：AI 偵測器把認真寫的非母語作文當機器寫的",
+    "subjects": [
+      "english",
+      "cross_subject_ready"
+    ],
+    "scenes": [
+      "備課避雷",
+      "作文批改",
+      "教材檢查"
+    ],
+    "badges": [
+      "純免費可用",
+      "避雷必看",
+      "可跨科套用"
+    ],
+    "level": "國中～高中（不限程度）",
+    "time_saved_minutes": 10,
+    "source_pattern": "AI 偵測器誤判研究（非母語寫作被誤判為 AI 生成）＋人工查核流程。",
+    "source_url": "https://proseprobe.com/guides/ai-detector-for-teachers/",
+    "pain_point_hook": "學生自己寫的作文被偵測器打高分，老師拿著百分比去質問，學生從此不相信自己寫的東西。",
+    "dumb_vs_smart": {
+      "dumb": "把作文丟進 AI 偵測器，百分比高就是代寫。",
+      "smart": "偵測器量的是文字像不像模型輸出，不是作者是誰。史丹佛研究拿 91 篇非母語者托福作文測 7 個偵測器，61% 被誤判。懷疑代寫要走人工查核流程，不看百分比。"
+    },
+    "prompt_template": "（避雷流程）懷疑代寫時不要看百分比，做五件事：\n1. 自己讀一遍，指出具體可疑處；\n2. 查引用來源存不存在；\n3. 要草稿或文件版本紀錄；\n4. 請學生口頭講自己的論點與結構；\n5. 對照他之前的作品。\n五步做完再決定，百分比不要寫進任何紀錄。",
+    "pitfalls": [
+      "最危險的是把分數當證據：真用 AI 的人叫模型「換個說法」就能把偵測率壓到很低，被抓的反而是老實寫的非母語學生。",
+      "OpenAI 自己的偵測器已因準確率太低在 2023 年下架，別的偵測器沒有比較神。"
+    ],
+    "curator_note": "寫得越小心越像機器，這工具抓的不是作弊，是認真。",
+    "cross_subject_tip": "各科通用：工具給的分數先問它到底在量什麼，量錯東西的分數再精確也沒用。",
+    "ai_tailwind_note": "模型寫作越像人、偵測越不可靠，人工查核流程只會越來越重要，不會被工具取代。",
+    "feedback": {
+      "helpful_count": 0,
+      "fail_count": 0
+    },
+    "updated_at": "2026-12-24"
   }
 ]
